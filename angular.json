@@ -65,21 +65,12 @@
           "builder": "@angular/build:extract-i18n"
         },
         "test": {
-          "builder": "@angular/build:karma",
-          "options": {
-            "tsConfig": "tsconfig.spec.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
-            "styles": [
-              "src/styles.css"
-            ]
-          }
+          "builder": "@analogjs/vitest-angular:test"
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "3693c751-d607-4934-95ca-1c3d66b40bf7"
   }
 }
