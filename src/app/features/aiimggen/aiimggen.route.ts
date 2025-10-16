@@ -7,7 +7,7 @@ export const AIImgGenRoutes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('./pages/welcome/welcome').then((m) => m.Welcome),
+        loadComponent: () => import('./pages/welcome/welcome-page').then((m) => m.WelcomePage),
       },
     ],
   },

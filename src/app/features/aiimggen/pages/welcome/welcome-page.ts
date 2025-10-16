@@ -3,9 +3,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 @Component({
   selector: 'app-welcome',
   imports: [],
-  templateUrl: './welcome.html',
+  templateUrl: './welcome-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class Welcome {
+export class WelcomePage {
 
 }
