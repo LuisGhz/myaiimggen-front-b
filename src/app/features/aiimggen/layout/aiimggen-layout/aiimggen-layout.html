@@ -1,1 +1,9 @@
-<p>aiimggen-layout works!</p>
+<nz-layout class="min-h-dvh">
+  <nz-sider><app-aiimggen-sider /></nz-sider>
+  <nz-layout>
+    <app-aiimggen-header />
+    <nz-content>
+      <router-outlet />
+    </nz-content>
+  </nz-layout>
+</nz-layout>
