@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .app-bg {
+    @apply !bg-gray-200 dark:!bg-gray-900;
+  }
+
+  .app-text {
+    @apply !text-gray-900 dark:!text-gray-200;
+  }
+}
