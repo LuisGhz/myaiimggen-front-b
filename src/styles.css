@@ -10,4 +10,12 @@
   .app-text {
     @apply !text-gray-900 dark:!text-gray-200;
   }
+
+  .app-border-t {
+    @apply border-t-[1px] !border-t-gray-800 dark:!border-t-gray-500;
+  }
+
+  .app-border-s {
+    @apply border-s-[1px] !border-s-gray-800 dark:!border-s-gray-500;
+  }
 }
