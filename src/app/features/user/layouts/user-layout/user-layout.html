@@ -1,0 +1,16 @@
+<div class="h-full app-bg app-text flex justify-center">
+  <div class="w-full h-full max-w-5xl">
+    <nz-layout class="h-full">
+      <nz-sider class="app-bg app-text">
+        <ul>
+          <li class="px-4 py-2 hover:bg-gray-200 cursor-pointer" routerLink="/aiimggen">Home</li>
+        </ul>
+      </nz-sider>
+      <nz-content class="app-bg app-text app-border-x">
+        <main class="min-h-full">
+          <router-outlet />
+        </main>
+      </nz-content>
+    </nz-layout>
+  </div>
+</div>
