@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { AIImgGenRoutes } from './features/aiimggen/aiimggen.route';
+import { AIImgGenRoutes } from './features/aiimggen/aiimggen.routes';
 
 export const routes: Routes = [
   ...AIImgGenRoutes,
