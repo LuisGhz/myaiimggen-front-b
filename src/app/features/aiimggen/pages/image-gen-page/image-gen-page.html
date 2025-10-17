@@ -1,3 +1,17 @@
-<main class="min-h-full">
-  <h1 class="text-xl app-text">Here you can have conversations to generate images or modify existing ones.</h1>
+<main class="min-h-full flex flex-col">
+  <!-- Session chat -->
+  <section class="grow">
+    <h1 class="app-text text-2xl">Session chat</h1>
+  </section>
+  <!-- Input -->
+  <section class="app-border-t md:app-border-e md:app-border-s rounded-t-md p-1">
+    <textarea
+      class="scroll-hidden app-bg app-text outline-none border-none"
+      name="input-chat"
+      id="input-chat"
+      nz-input
+      [nzAutosize]="nzAutoSize"
+      [(ngModel)]="prompt"
+    ></textarea>
+  </section>
 </main>
