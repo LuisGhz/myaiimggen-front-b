@@ -11,11 +11,23 @@
     @apply !text-woodsmoke-950 dark:!text-woodsmoke-100;
   }
 
+  .app-border {
+    @apply !border-gray-800 dark:!border-gray-500;
+  }
+
   .app-border-t {
     @apply border-t-[1px] !border-t-gray-800 dark:!border-t-gray-500;
   }
 
   .app-border-s {
     @apply border-s-[1px] !border-s-gray-800 dark:!border-s-gray-500;
+  }
+
+  .app-border-b {
+    @apply border-b-[1px] !border-b-gray-800 dark:!border-b-gray-500;
+  }
+
+  .app-border-e {
+    @apply border-e-[1px] !border-e-gray-800 dark:!border-e-gray-500;
   }
 }
