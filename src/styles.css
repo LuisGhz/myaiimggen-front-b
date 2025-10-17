@@ -12,7 +12,7 @@
   }
 
   .app-border {
-    @apply !border-gray-800 dark:!border-gray-600;
+    @apply border-[1px] !border-gray-800 dark:!border-gray-600;
   }
 
   .app-border-t {
@@ -34,4 +34,13 @@
   .app-border-x {
     @apply border-x-[1px] !border-x-gray-800 dark:!border-x-gray-600;
   }
+}
+
+.scroll-hidden {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer and Edge */
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
 }
