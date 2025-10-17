@@ -4,11 +4,11 @@
 
 @layer utilities {
   .app-bg {
-    @apply !bg-gray-200 dark:!bg-gray-900;
+    @apply !bg-woodsmoke-50 dark:!bg-woodsmoke-950;
   }
 
   .app-text {
-    @apply !text-gray-900 dark:!text-gray-200;
+    @apply !text-woodsmoke-950 dark:!text-woodsmoke-100;
   }
 
   .app-border-t {
