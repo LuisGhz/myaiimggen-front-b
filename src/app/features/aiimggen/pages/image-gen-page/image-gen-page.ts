@@ -1,7 +1,7 @@
 import { FormsModule } from '@angular/forms';
 import { ChangeDetectionStrategy, Component, EventEmitter, Output, signal } from '@angular/core';
 import { NzInputModule } from 'ng-zorro-antd/input';
-import { SendPlaneFill } from '../../../../shared/icons/send-plane-fill';
+import { SendPlaneFill } from '@shared/icons/send-plane-fill';
 
 @Component({
   selector: 'app-image-gen-page',
