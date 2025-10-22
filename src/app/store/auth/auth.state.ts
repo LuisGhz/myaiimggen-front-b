@@ -40,6 +40,11 @@ export class AuthState {
   }
 
   @Selector()
+  static getJwtToken(state: AuthStateModel): string {
+    return state.jwt_token;
+  }
+
+  @Selector()
   static getRefreshToken(state: AuthStateModel): string {
     return state.refresh_token;
   }
