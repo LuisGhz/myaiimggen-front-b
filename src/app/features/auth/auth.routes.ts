@@ -6,7 +6,7 @@ export const AuthRoutes: Routes = [
     children: [
       {
         path: 'login',
-        loadComponent: () => import('./pages/login/login').then((m) => m.LoginComponent),
+        loadComponent: () => import('./pages/login/login-page').then((m) => m.LoginPage),
       },
     ],
   },
