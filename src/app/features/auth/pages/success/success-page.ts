@@ -20,8 +20,9 @@ export class SuccessPage implements OnInit {
         const jwt_token = params['jwt_token'] as string;
         const refresh_token = params['refresh_token'] as string;
         const expires_in = params['expires_in'] as string;
-        this.successLogin({ jwt_token, refresh_token, expires_in });
-        this.#router.navigateByUrl('/aiimggen', { replaceUrl: true });
+        this.successLogin({ jwt_token, refresh_token, expires_in })
+          .subscribe(() => this.#router.navigateByUrl('/aiimggen', { replaceUrl: true }))
+          .unsubscribe();
       })
       .unsubscribe();
   }
