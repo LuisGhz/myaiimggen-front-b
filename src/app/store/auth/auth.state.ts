@@ -7,7 +7,7 @@ import { JWTPayload } from './models/jwt-payload.model';
 export interface AuthStateModel {
   jwt_token: string;
   refresh_token: string;
-  expires_in: string;
+  expires_in: number;
 }
 
 @State<AuthStateModel>({
@@ -15,7 +15,7 @@ export interface AuthStateModel {
   defaults: {
     jwt_token: '',
     refresh_token: '',
-    expires_in: '',
+    expires_in: 0,
   },
 })
 export class AuthState {
@@ -53,12 +53,21 @@ export class AuthState {
     return state.refresh_token;
   }
 
+  @Action(AuthActions.SuccessRefresh)
+  successRefresh(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SuccessRefresh) {
+    ctx.setState({
+      jwt_token: payload.accessToken,
+      refresh_token: payload.refreshToken,
+      expires_in: payload.expiresIn,
+    });
+  }
+
   @Action(AuthActions.Logout)
   logout(ctx: StateContext<AuthStateModel>) {
     ctx.setState({
       jwt_token: '',
       refresh_token: '',
-      expires_in: '',
+      expires_in: 0,
     });
   }
 }
