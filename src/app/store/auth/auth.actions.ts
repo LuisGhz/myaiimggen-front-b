@@ -11,4 +11,8 @@ export namespace AuthActions {
     static readonly type = `${AUTH_PREFIX} Success Login`;
     constructor(public payload: SuccessLoginPayload) {}
   }
+
+  export class Logout {
+    static readonly type = `${AUTH_PREFIX} Logout`;
+  }
 }
