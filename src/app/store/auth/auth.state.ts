@@ -30,11 +30,18 @@ export class AuthState {
 
   @Selector()
   static isAuthenticated(state: AuthStateModel): boolean {
-    const { exp }: JWTPayload = jwtDecode(state.jwt_token);
+    if (!state.jwt_token) return false;
+
+    const { exp, refresh_token }: JWTPayload = jwtDecode(state.jwt_token);
     const expirationDate = fromUnixTime(exp);
     const currentTime = new Date();
     const isTokenExpired = expirationDate && expirationDate < currentTime;
-    return !!state.jwt_token && !isTokenExpired;
+    return !!state.jwt_token && !isTokenExpired && !!refresh_token;
+  }
+
+  @Selector()
+  static getRefreshToken(state: AuthStateModel): string {
+    return state.refresh_token;
   }
 
   @Action(AuthActions.Logout)
