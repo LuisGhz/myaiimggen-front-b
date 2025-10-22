@@ -4,11 +4,11 @@ import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-login',
-  templateUrl: './login.html',
+  templateUrl: './login-page.html',
   imports: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginComponent implements OnInit {
+export class LoginPage implements OnInit {
   #activatedRoute = inject(ActivatedRoute);
   errorMessage = signal('');
 
