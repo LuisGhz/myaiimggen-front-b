@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -7,7 +8,17 @@ import { environment } from 'src/environments/environment';
   imports: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
+  #activatedRoute = inject(ActivatedRoute);
+  errorMessage = signal('');
+
+  ngOnInit(): void {
+    this.#activatedRoute.queryParams.subscribe((params) => {
+      const errorMessage = params['errorMessage'];
+      if (errorMessage) this.errorMessage.set(errorMessage);
+    });
+  }
+
   redirectToGitHubOAuth() {
     window.location.href = `${environment.apiUrl}/auth/login`;
   }
