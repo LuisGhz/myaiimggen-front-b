@@ -6,7 +6,14 @@ import { AuthState } from '@store/auth/auth.state';
 
 export const authGuard: CanActivateFn = (route, state) => {
   const store = inject(Store);
+  const router = inject(Router);
+  const logout = dispatch(AuthActions.Logout);
   const isAuthenticated = store.selectSnapshot(AuthState.isAuthenticated);
+
+  if (!isAuthenticated) {
+    logout();
+    router.navigate(['/auth/login']);
+  }
 
   return isAuthenticated;
 };
@@ -16,9 +23,11 @@ export const authGuardChild: CanActivateChildFn = (childRoute, state) => {
   const router = inject(Router);
   const logout = dispatch(AuthActions.Logout);
   const isAuthenticated = store.selectSnapshot(AuthState.isAuthenticated);
+
   if (!isAuthenticated) {
     logout();
     router.navigate(['/auth/login']);
   }
+
   return isAuthenticated;
 };
