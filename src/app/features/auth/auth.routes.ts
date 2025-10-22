@@ -8,6 +8,10 @@ export const AuthRoutes: Routes = [
         path: 'login',
         loadComponent: () => import('./pages/login/login-page').then((m) => m.LoginPage),
       },
+      {
+        path: 'success',
+        loadComponent: () => import('./pages/success/success-page').then((m) => m.SuccessPage),
+      },
     ],
   },
 ];
