@@ -26,6 +26,8 @@ import { jwtInterceptor } from './core/interceptors/jwt-interceptor';
 registerLocaleData(en);
 const storageOptions: NgxsStoragePluginOptions = {
   keys: ['auth'],
+  serialize: JSON.stringify,
+  deserialize: JSON.parse,
 };
 
 export const appConfig: ApplicationConfig = {
@@ -36,6 +38,6 @@ export const appConfig: ApplicationConfig = {
     provideNzI18n(en_US),
     provideAnimationsAsync(),
     provideHttpClient(withFetch(), withInterceptors([jwtInterceptor])),
-    provideStore([AuthState], withNgxsReduxDevtoolsPlugin(), withNgxsStoragePlugin(storageOptions)),
+    provideStore([AuthState], withNgxsStoragePlugin(storageOptions), withNgxsReduxDevtoolsPlugin()),
   ],
 };
