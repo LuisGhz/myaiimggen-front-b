@@ -32,11 +32,12 @@ export class AuthState {
   static isAuthenticated(state: AuthStateModel): boolean {
     if (!state.jwt_token) return false;
 
-    const { exp, refresh_token }: JWTPayload = jwtDecode(state.jwt_token);
+    const { exp, refresh_token, expires_in }: JWTPayload = jwtDecode(state.jwt_token);
     const expirationDate = fromUnixTime(exp);
     const currentTime = new Date();
     const isTokenExpired = expirationDate && expirationDate < currentTime;
-    return !!state.jwt_token && !isTokenExpired && !!refresh_token;
+    const isRefreshTokenExpired = expires_in && new Date(expires_in) < currentTime;
+    return !!state.jwt_token && !isTokenExpired && !!refresh_token && !isRefreshTokenExpired;
   }
 
   @Selector()
