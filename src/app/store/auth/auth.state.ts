@@ -1,5 +1,8 @@
 import { Action, Selector, State, StateContext } from '@ngxs/store';
+import { jwtDecode } from 'jwt-decode';
+import { fromUnixTime } from 'date-fns';
 import { AuthActions } from './auth.actions';
+import { JWTPayload } from './models/jwt-payload.model';
 
 export interface AuthStateModel {
   jwt_token: string;
@@ -27,6 +30,19 @@ export class AuthState {
 
   @Selector()
   static isAuthenticated(state: AuthStateModel): boolean {
-    return !!state.jwt_token;
+    const { exp }: JWTPayload = jwtDecode(state.jwt_token);
+    const expirationDate = fromUnixTime(exp);
+    const currentTime = new Date();
+    const isTokenExpired = expirationDate && expirationDate < currentTime;
+    return !!state.jwt_token && !isTokenExpired;
+  }
+
+  @Action(AuthActions.Logout)
+  logout(ctx: StateContext<AuthStateModel>) {
+    ctx.setState({
+      jwt_token: '',
+      refresh_token: '',
+      expires_in: '',
+    });
   }
 }
