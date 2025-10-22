@@ -14,11 +14,11 @@ export class AIImgGenSider {
   #store = inject(Store);
   #authApi = inject(AuthApi);
   #logout = dispatch(AuthActions.Logout);
-  #refreshToken = this.#store.selectSnapshot((state) => state.auth.refresh_token);
   #router = inject(Router);
 
   async closeSession() {
-    await this.#authApi.logout(this.#refreshToken);
+    const refreshToken = this.#store.selectSnapshot((state) => state.auth.refresh_token);
+    await this.#authApi.logout(refreshToken);
     this.#logout();
     this.#router.navigate(['/auth/login']);
   }

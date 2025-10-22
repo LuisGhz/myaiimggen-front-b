@@ -9,7 +9,6 @@ import { AuthState } from '@store/auth/auth.state';
 export class JwtService {
   #store = inject(Store);
   #jwtPayload = this.#store.selectSignal(AuthState.getJwtPayload);
-  #refreshToken = this.#store.selectSignal(AuthState.getRefreshToken)();
 
   isJwtPresent(): boolean {
     return !this.#jwtPayload();
@@ -27,6 +26,7 @@ export class JwtService {
   }
 
   getRefreshToken() {
-    return this.#refreshToken;
+    const refreshToken = this.#store.selectSignal(AuthState.getRefreshToken)();
+    return refreshToken;
   }
 }
