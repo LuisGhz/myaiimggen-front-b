@@ -3,6 +3,8 @@ import { jwtDecode } from 'jwt-decode';
 import { fromUnixTime } from 'date-fns';
 import { AuthActions } from './auth.actions';
 import { JWTPayload } from './models/jwt-payload.model';
+import { inject } from '@angular/core';
+import { AuthApi } from '@features/auth/services/authApi';
 
 export interface AuthStateModel {
   jwt_token: string;
@@ -19,6 +21,7 @@ export interface AuthStateModel {
   },
 })
 export class AuthState {
+  #authApi = inject(AuthApi);
   @Action(AuthActions.SuccessLogin)
   successLogin(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SuccessLogin) {
     ctx.setState({
@@ -30,14 +33,31 @@ export class AuthState {
 
   @Selector()
   static isAuthenticated(state: AuthStateModel): boolean {
-    if (!state.jwt_token) return false;
+    // If no JWT token and no refresh token, not authenticated
+    if (!state.jwt_token && !state.refresh_token) return false;
 
-    const { exp, refresh_token, expires_in }: JWTPayload = jwtDecode(state.jwt_token);
-    const expirationDate = fromUnixTime(exp);
-    const currentTime = new Date();
-    const isTokenExpired = expirationDate && expirationDate < currentTime;
-    const isRefreshTokenExpired = expires_in && new Date(expires_in) < currentTime;
-    return !!state.jwt_token && !isTokenExpired && !!refresh_token && !isRefreshTokenExpired;
+    // Check if JWT token exists and is not expired
+    if (state.jwt_token) {
+      try {
+        const { exp }: JWTPayload = jwtDecode(state.jwt_token);
+        const expirationDate = fromUnixTime(exp);
+        const currentTime = new Date();
+        const isTokenExpired = expirationDate < currentTime;
+
+        // If JWT is valid and not expired, user is authenticated
+        if (!isTokenExpired) return true;
+      } catch {
+        // Invalid token format, continue to check refresh token
+      }
+    }
+
+    // Check if refresh token exists and is not expired
+    if (state.refresh_token && state.expires_in) {
+      const isRefreshTokenExpired = new Date(state.expires_in) < new Date();
+      return !isRefreshTokenExpired;
+    }
+
+    return false;
   }
 
   @Selector()
@@ -63,7 +83,20 @@ export class AuthState {
   }
 
   @Action(AuthActions.Logout)
-  logout(ctx: StateContext<AuthStateModel>) {
+  async logout(ctx: StateContext<AuthStateModel>) {
+    const state = ctx.getState();
+
+    // Attempt to revoke the refresh token if it exists
+    if (state.refresh_token) {
+      try {
+        await this.#authApi.logout(state.refresh_token);
+      } catch (error) {
+        // Log error but continue with logout even if revocation fails
+        console.error('Failed to revoke refresh token:', error);
+      }
+    }
+
+    // Clear the auth state
     ctx.setState({
       jwt_token: '',
       refresh_token: '',
