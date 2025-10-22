@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthApi } from '@features/auth/services/authApi';
+import { dispatch, Store } from '@ngxs/store';
+import { AuthActions } from '@store/auth/auth.actions';
 
 @Component({
   selector: 'app-aiimggen-sider',
@@ -7,4 +10,16 @@ import { RouterLink } from '@angular/router';
   templateUrl: './aiimggen-sider.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AIImgGenSider {}
+export class AIImgGenSider {
+  #store = inject(Store);
+  #authApi = inject(AuthApi);
+  #logout = dispatch(AuthActions.Logout);
+  #refreshToken = this.#store.selectSnapshot((state) => state.auth.refresh_token);
+  #router = inject(Router);
+
+  async closeSession() {
+    await this.#authApi.logout(this.#refreshToken);
+    this.#logout();
+    this.#router.navigate(['/auth/login']);
+  }
+}

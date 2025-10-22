@@ -19,6 +19,12 @@
     </nav>
   </section>
   <section class="flex justify-end py-3 pr-4">
-    <button>Logout</button>
+    <button
+      class="bg-gray-700 text-white hover:bg-gray-800 focus:outline-2 focus:outline-gray-400 focus:bg-gray-800 transition-colors duration-200 py-1 px-3 rounded-lg"
+      (click)="closeSession()"
+      aria-label="Logout"
+    >
+      Logout
+    </button>
   </section>
 </div>
