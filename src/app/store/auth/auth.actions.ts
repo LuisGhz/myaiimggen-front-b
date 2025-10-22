@@ -1,4 +1,4 @@
-import { AuthRes } from '@features/auth/models/auth-res.model';
+import { RefreshRes } from '@features/auth/models/refresh-res.model';
 
 export namespace AuthActions {
   const AUTH_PREFIX = '[Auth]';
@@ -16,7 +16,7 @@ export namespace AuthActions {
 
   export class SuccessRefresh {
     static readonly type = `${AUTH_PREFIX} Success Refresh`;
-    constructor(public payload: AuthRes) {}
+    constructor(public payload: RefreshRes) {}
   }
 
   export class Logout {
