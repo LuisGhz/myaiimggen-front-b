@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
+import { authGuardChild } from 'src/app/core/guards/auth-guard';
 
 export const AIImgGenRoutes: Routes = [
   {
     path: 'aiimggen',
     loadComponent: () =>
       import('./layout/aiimggen-layout/aiimggen-layout').then((m) => m.AiimggenLayout),
+    canActivateChild: [authGuardChild],
     children: [
       {
         path: '',
