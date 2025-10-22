@@ -37,7 +37,6 @@ export class App implements OnInit, OnDestroy {
     }
 
     if (this.#jwtService.isRefreshTokenExpired()) {
-      this.#authApi.logout(this.#jwtService.getRefreshToken()!);
       this.#logout();
     }
   }
