@@ -14,6 +14,7 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { withNgxsReduxDevtoolsPlugin } from '@ngxs/devtools-plugin';
 import { withNgxsStoragePlugin, NgxsStoragePluginOptions } from '@ngxs/storage-plugin';
 import { provideStore } from '@ngxs/store';
+import { AuthState } from '@store/auth/auth.state';
 
 registerLocaleData(en);
 const storageOptions: NgxsStoragePluginOptions = {
@@ -28,6 +29,6 @@ export const appConfig: ApplicationConfig = {
     provideNzI18n(en_US),
     provideAnimationsAsync(),
     provideHttpClient(withFetch()),
-    provideStore([], withNgxsReduxDevtoolsPlugin(), withNgxsStoragePlugin(storageOptions)),
+    provideStore([AuthState], withNgxsReduxDevtoolsPlugin(), withNgxsStoragePlugin(storageOptions)),
   ],
 };
