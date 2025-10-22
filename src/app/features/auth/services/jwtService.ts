@@ -11,7 +11,7 @@ export class JwtService {
   #jwtPayload = this.#store.selectSignal(AuthState.getJwtPayload);
 
   isJwtPresent(): boolean {
-    return !this.#jwtPayload();
+    return !!this.#jwtPayload();
   }
 
   isJwtExpired(): boolean {
