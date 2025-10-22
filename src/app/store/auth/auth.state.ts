@@ -31,6 +31,37 @@ export class AuthState {
     });
   }
 
+  @Action(AuthActions.SuccessRefresh)
+  successRefresh(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SuccessRefresh) {
+    ctx.setState({
+      jwt_token: payload.accessToken,
+      refresh_token: payload.refreshToken,
+      expires_in: payload.expiresIn,
+    });
+  }
+
+  @Action(AuthActions.Logout)
+  async logout(ctx: StateContext<AuthStateModel>) {
+    const state = ctx.getState();
+
+    // Attempt to revoke the refresh token if it exists
+    if (state.refresh_token) {
+      try {
+        await this.#authApi.logout(state.refresh_token);
+      } catch (error) {
+        // Log error but continue with logout even if revocation fails
+        console.error('Failed to revoke refresh token:', error);
+      }
+    }
+
+    // Clear the auth state
+    ctx.setState({
+      jwt_token: '',
+      refresh_token: '',
+      expires_in: 0,
+    });
+  }
+
   @Selector()
   static isAuthenticated(state: AuthStateModel): boolean {
     // If no JWT token and no refresh token, not authenticated
@@ -71,36 +102,5 @@ export class AuthState {
   static getRefreshToken(state: AuthStateModel) {
     if (!state.refresh_token) return null;
     return state.refresh_token;
-  }
-
-  @Action(AuthActions.SuccessRefresh)
-  successRefresh(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SuccessRefresh) {
-    ctx.setState({
-      jwt_token: payload.accessToken,
-      refresh_token: payload.refreshToken,
-      expires_in: payload.expiresIn,
-    });
-  }
-
-  @Action(AuthActions.Logout)
-  async logout(ctx: StateContext<AuthStateModel>) {
-    const state = ctx.getState();
-
-    // Attempt to revoke the refresh token if it exists
-    if (state.refresh_token) {
-      try {
-        await this.#authApi.logout(state.refresh_token);
-      } catch (error) {
-        // Log error but continue with logout even if revocation fails
-        console.error('Failed to revoke refresh token:', error);
-      }
-    }
-
-    // Clear the auth state
-    ctx.setState({
-      jwt_token: '',
-      refresh_token: '',
-      expires_in: 0,
-    });
   }
 }
