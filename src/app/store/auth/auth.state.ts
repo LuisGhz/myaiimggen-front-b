@@ -41,12 +41,15 @@ export class AuthState {
   }
 
   @Selector()
-  static getJwtToken(state: AuthStateModel): string {
-    return state.jwt_token;
+  static getJwtPayload(state: AuthStateModel) {
+    if (!state.jwt_token) return null;
+    const payload: JWTPayload = jwtDecode(state.jwt_token);
+    return payload;
   }
 
   @Selector()
-  static getRefreshToken(state: AuthStateModel): string {
+  static getRefreshToken(state: AuthStateModel) {
+    if (!state.refresh_token) return null;
     return state.refresh_token;
   }
 
