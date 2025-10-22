@@ -10,6 +10,13 @@ export interface AuthStateModel {
   jwt_token: string;
   refresh_token: string;
   expires_in: number;
+  user: {
+    id: string;
+    username: string;
+    email: string;
+    avatarUrl: string;
+    createdAt?: Date;
+  };
 }
 
 @State<AuthStateModel>({
@@ -18,13 +25,22 @@ export interface AuthStateModel {
     jwt_token: '',
     refresh_token: '',
     expires_in: 0,
+    user: {
+      id: '',
+      username: '',
+      email: '',
+      avatarUrl: '',
+      createdAt: undefined,
+    },
   },
 })
 export class AuthState {
   #authApi = inject(AuthApi);
   @Action(AuthActions.SuccessLogin)
   successLogin(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SuccessLogin) {
+    const state = ctx.getState();
     ctx.setState({
+      ...state,
       jwt_token: payload.jwt_token,
       refresh_token: payload.refresh_token,
       expires_in: payload.expires_in,
@@ -33,7 +49,9 @@ export class AuthState {
 
   @Action(AuthActions.SuccessRefresh)
   successRefresh(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SuccessRefresh) {
+    const state = ctx.getState();
     ctx.setState({
+      ...state,
       jwt_token: payload.accessToken,
       refresh_token: payload.refreshToken,
       expires_in: payload.expiresIn,
@@ -59,6 +77,25 @@ export class AuthState {
       jwt_token: '',
       refresh_token: '',
       expires_in: 0,
+      user: {
+        id: '',
+        username: '',
+        email: '',
+        avatarUrl: '',
+        createdAt: undefined,
+      },
+    });
+  }
+
+  @Action(AuthActions.SaveUserData)
+  saveUserData(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SaveUserData) {
+    const state = ctx.getState();
+    ctx.setState({
+      ...state,
+      user: {
+        ...ctx.getState().user,
+        ...payload,
+      },
     });
   }
 
