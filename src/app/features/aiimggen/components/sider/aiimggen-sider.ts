@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { dispatch } from '@ngxs/store';
+import { dispatch, Store } from '@ngxs/store';
 import { AuthActions } from '@store/auth/auth.actions';
+import { AuthState } from '@store/auth/auth.state';
 
 @Component({
   selector: 'app-aiimggen-sider',
@@ -12,6 +13,8 @@ import { AuthActions } from '@store/auth/auth.actions';
 export class AIImgGenSider {
   #logout = dispatch(AuthActions.Logout);
   #router = inject(Router);
+  #store = inject(Store);
+  userData = this.#store.selectSignal(AuthState.getUserData);
 
   async closeSession() {
     this.#logout();

@@ -1,6 +1,10 @@
 <div class="flex flex-col h-full">
   <section class="flex justify-between px-4 pt-4">
-    <div class="rounded-full w-10 h-10 bg-blue-400" routerLink="/user"></div>
+    <img
+      [src]="userData()!.avatarUrl"
+      [alt]="`${userData()!.username}'s avatar`"
+      class="w-10 h-10 rounded-full"
+    />
     <button>Collpase</button>
   </section>
   <section class="grow">
