@@ -4,24 +4,5 @@
     <h1 class="app-text text-2xl">Session chat</h1>
   </section>
   <!-- Input -->
-  <section class="app-border-t md:app-border-e md:app-border-s rounded-t-md p-1 flex items-start">
-    <textarea
-      class="scroll-hidden app-bg app-text outline-none border-none"
-      name="input-chat"
-      id="input-chat"
-      nz-input
-      [nzAutosize]="nzAutoSize"
-      [(ngModel)]="prompt"
-    ></textarea>
-    @if (prompt().length > 0) {
-    <button
-      type="button"
-      (click)="send()"
-      class="ml-2 p-2 rounded flex items-center h-9 mt-1.5"
-      aria-label="Send prompt"
-    >
-      <icon-send-plane-fill class="w-7 h-7 app-text" />
-    </button>
-    }
-  </section>
+  <app-message-input (onSend)="send()" [(prompt)]="prompt" />
 </main>
