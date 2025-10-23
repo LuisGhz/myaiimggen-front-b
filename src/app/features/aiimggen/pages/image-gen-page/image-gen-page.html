@@ -16,6 +16,7 @@
     @if (prompt().length > 0) {
     <button
       type="button"
+      (click)="send()"
       class="ml-2 p-2 rounded flex items-center h-9 mt-1.5"
       aria-label="Send prompt"
     >
