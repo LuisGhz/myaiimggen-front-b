@@ -30,7 +30,6 @@ export interface AuthStateModel {
       username: '',
       email: '',
       avatarUrl: '',
-      createdAt: undefined,
     },
   },
 })
@@ -82,7 +81,6 @@ export class AuthState {
         username: '',
         email: '',
         avatarUrl: '',
-        createdAt: undefined,
       },
     });
   }
@@ -90,11 +88,13 @@ export class AuthState {
   @Action(AuthActions.SaveUserData)
   saveUserData(ctx: StateContext<AuthStateModel>, { payload }: AuthActions.SaveUserData) {
     const state = ctx.getState();
-    ctx.setState({
-      ...state,
+    ctx.patchState({
       user: {
-        ...ctx.getState().user,
-        ...payload,
+        id: payload.id,
+        username: payload.username,
+        email: payload.email,
+        avatarUrl: payload.avatarUrl,
+        createdAt: payload.createdAt,
       },
     });
   }
@@ -139,5 +139,15 @@ export class AuthState {
   static getRefreshToken(state: AuthStateModel) {
     if (!state.refresh_token) return null;
     return state.refresh_token;
+  }
+
+  @Selector()
+  static getUserData(state: AuthStateModel) {
+    return state.user;
+  }
+
+  @Selector()
+  static getAuthState(state: AuthStateModel) {
+    return state;
   }
 }
