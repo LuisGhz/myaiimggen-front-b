@@ -38,6 +38,13 @@ export const appConfig: ApplicationConfig = {
     provideNzI18n(en_US),
     provideAnimationsAsync(),
     provideHttpClient(withFetch(), withInterceptors([jwtInterceptor])),
-    provideStore([AuthState], withNgxsStoragePlugin(storageOptions), withNgxsReduxDevtoolsPlugin()),
+    provideStore(
+      [AuthState],
+      withNgxsStoragePlugin(storageOptions),
+      withNgxsReduxDevtoolsPlugin({
+        name: 'NGXS AI Image Generator',
+        disabled: false,
+      })
+    ),
   ],
 };
